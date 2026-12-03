@@ -95,7 +95,6 @@ const populateSelectMenu = (users) => {
   if (!users || users.length === 0) { return undefined }
   const menuElement = document.getElementById("selectMenu")
   let optionsElements = createSelectOptions(users)
-  optionsElements
   optionsElements.forEach((element) => {
     menuElement.append(element)
   })
