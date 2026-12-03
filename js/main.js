@@ -47,14 +47,16 @@ const deleteChildElements = (parentElement) => {
   return parentElement
 }
 
+const buttonClickHandler = (event) => {
+  toggleComments(event, event.currentTarget.dataset.postId)
+}
+
 const addButtonListeners = () => {
   var buttons = document.querySelectorAll("main button")
   if(buttons.length > 0) {
     buttons.forEach((button) => {
       if (button.dataset.postId) {
-        button.addEventListener("click", function(e) {
-          toggleComments(e, button.dataset.postId)
-        })
+        button.addEventListener("click", buttonClickHandler)
       }
     })
   }
@@ -66,9 +68,7 @@ const removeButtonListeners = () => {
   if(buttons.length > 0) {
     buttons.forEach((button) => {
       if (button.dataset.postId) {
-        button.removeEventListener("click", function(e) {
-          toggleComments(e, button.dataset.postId)
-        })
+        button.removeEventListener("click", buttonClickHandler)
       }
     })
   }
@@ -95,6 +95,7 @@ const populateSelectMenu = (users) => {
   if (!users || users.length === 0) { return undefined }
   const menuElement = document.getElementById("selectMenu")
   let optionsElements = createSelectOptions(users)
+  optionsElements
   optionsElements.forEach((element) => {
     menuElement.append(element)
   })
